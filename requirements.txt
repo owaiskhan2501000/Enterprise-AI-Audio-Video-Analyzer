@@ -9,4 +9,3 @@ gradio
 sentence-transformers
 pydub
 gdown
-openai-whisper

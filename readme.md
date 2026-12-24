@@ -6,14 +6,14 @@ An end-to-end multimodal RAG pipeline that processes local audio/video files or 
 
 - **Groq Whisper AI (Large-v3):** Transcribes and translates multilingual audio directly into English. Uses Pydub chunking to split long recordings into 10-minute segments to stay within API file size limits.
 - **FAISS Vector Database:** Splits the transcript into overlapping 1,000-character chunks and indexes them in FAISS using HuggingFace embeddings (`BAAI/bge-small-en-v1.5`) for fast semantic retrieval.
-- **Llama 3.1 (via ChatGroq):** Powers both context-aware Q&A retrieval and dynamic summarization.
+- **GPT-OSS 20B (`openai/gpt-oss-20b`, via ChatGroq):** Powers both context-aware Q&A retrieval and dynamic summarization.
 - **Smart Map-Reduce Summarization:** Automatically switches to a Map-Reduce workflow for long media, handling API rate limits (HTTP 429) with retry and backoff logic before merging chunk summaries into a single master summary.
 - **Interactive Gradio UI:** Provides dedicated tabs for the generated **Summary** and an interactive **Q&A Chatbot**.
 
 ## Tech Stack & Dependencies
 
 - **Orchestration:** LangChain (`langchain`, `langchain-core`, `langchain-community`, `langchain-text-splitters`)
-- **LLM & Transcription:** ChatGroq (Llama 3.1), Groq Whisper API (`large-v3`)
+- **LLM & Transcription:** ChatGroq (GPT-OSS 20B), Groq Whisper API (`large-v3`)
 - **Vector Store & Embeddings:** FAISS (`faiss-cpu`), HuggingFace (`sentence-transformers`, `langchain-huggingface`)
 - **Media Processing:** Pydub, `gdown`
 - **User Interface:** Gradio
@@ -50,7 +50,7 @@ Open `Enterprise_AI_Audio_Video_Analyzer.ipynb` in Google Colab or Jupyter Noteb
 3. **Transcription:** Transcribe and translate each segment into English using Groq Whisper (`large-v3`).
 4. **Vectorization:** Chunk the full transcript and store embeddings in a FAISS vector index.
 5. **Summarization:** Generate a direct summary for shorter transcripts or run Map-Reduce summarization for long recordings.
-6. **Interactive Q&A:** Retrieve top relevant transcript chunks from FAISS and generate grounded answers with Llama 3.1.
+6. **Interactive Q&A:** Retrieve top relevant transcript chunks from FAISS and generate grounded answers with GPT-OSS 20B.
 
 ## Important Note
 
@@ -58,7 +58,7 @@ For best transcription accuracy, use recordings with clear human speech. Heavily
 
 ## License
 
-This project is licensed under the [MIT License](https://www.google.com/search?q=LICENSE).
+This project is licensed under the [MIT License](LICENSE).
 
 ## Developer
 
@@ -66,5 +66,5 @@ This project is licensed under the [MIT License](https://www.google.com/search?q
 
 - **Email:** owaiskhan2501000@gmail.com
 - **Portfolio:** https://owais-portfolio-web.vercel.app/
-- **LinkedIn:** https://www.google.com/search?q=https://linkedin.com/in/mohammad-owais-cs-13607ai/
+- **LinkedIn:** https://linkedin.com/in/mohammad-owais-cs-13607ai/
 - **GitHub:** https://github.com/owaiskhan2501000
